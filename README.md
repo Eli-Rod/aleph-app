@@ -4,7 +4,7 @@ Aplicativo gratuito de estudo bíblico para Android: leitura, idiomas originais 
 
 ## Baixar
 
-**[⬇️ Baixar o Aleph (APK)](https://eli-rod.github.io/aleph-app/baixar/)**
+**[Conheça e baixe o Aleph](https://aleph-raizes.pages.dev/)**
 
 1. Toque no link acima no celular Android.
 2. Abra o arquivo baixado e permita a instalação, se o Android pedir.

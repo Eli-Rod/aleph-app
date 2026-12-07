@@ -1,0 +1,4 @@
+# Cloudflare Pages: link fixo de download (redireciona no servidor, sem página intermediária).
+# Se o APK mudar de lugar, troque só o destino abaixo; o link /baixar continua o mesmo.
+/baixar   https://github.com/Eli-Rod/aleph-app/releases/latest/download/Aleph.apk   302
+/baixar/  https://github.com/Eli-Rod/aleph-app/releases/latest/download/Aleph.apk   302

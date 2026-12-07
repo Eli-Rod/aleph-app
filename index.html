@@ -3,28 +3,317 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Aleph · Raízes e Contexto</title>
-<meta name="description" content="App gratuito de estudo bíblico para Android: leitura, hebraico e grego, leitura em voz, notas e estudo com IA.">
+<title>Aleph · A Palavra com suas raízes e seu contexto</title>
+<meta name="description" content="App gratuito de estudo bíblico para Android: hebraico e grego em paralelo, leitura em voz, notas, versículo do dia, comunhão com amigos e estudo com IA. Funciona offline e não tem anúncios.">
+<meta property="og:title" content="Aleph · estudo bíblico gratuito">
+<meta property="og:description" content="Hebraico e grego em paralelo, leitura em voz, notas, comunhão e estudo com IA. Gratuito, offline e sem anúncios.">
+<meta property="og:image" content="https://aleph-raizes.pages.dev/icone.png">
+<meta property="og:url" content="https://aleph-raizes.pages.dev/">
+<link rel="canonical" href="https://aleph-raizes.pages.dev/">
+<meta name="theme-color" content="#0f1117">
 <link rel="icon" href="icone.png">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<!--
+  Página de apresentação do Aleph. É também o link dos convites do app: ...?convite=ALEPH-XXXX
+  Os botões "Baixar" levam a /baixar (link fixo que aponta para o APK da última release; ver _redirects).
+-->
 <style>
-  body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#111319;color:#E9DFC6;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-align:center}
-  main{padding:32px;max-width:460px}
-  img{width:112px;height:112px;border-radius:26px}
-  h1{font-size:28px;margin:20px 0 4px;letter-spacing:.06em}
-  .sub{color:#D8B24A;margin:0 0 20px}
-  p{color:#A9A293;line-height:1.55;margin:0 0 28px}
-  a.botao{display:inline-block;background:#D8B24A;color:#111319;font-weight:700;text-decoration:none;padding:14px 28px;border-radius:12px}
-  small{display:block;margin-top:18px;color:#6F6A60}
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#E9DFC6;line-height:1.6;
+    background:radial-gradient(ellipse at 90% -10%,#2a2617 0%,transparent 50%),radial-gradient(ellipse at 0% 40%,#161a26 0%,transparent 55%),#0f1117;min-height:100vh}
+  a{color:#E6C463}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 22px}
+  b{color:#F1E3B6;font-weight:600}
+  em{font-style:normal;color:#D8B24A}
+
+  /* topo */
+  header{position:sticky;top:0;z-index:5;background:rgba(15,17,23,.82);backdrop-filter:blur(10px);border-bottom:1px solid rgba(216,178,74,.12)}
+  header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .marca{display:flex;align-items:center;gap:10px;text-decoration:none}
+  .marca img{width:38px;height:38px;border-radius:10px;box-shadow:0 0 0 1px #3a321c}
+  .marca span{font-family:"EB Garamond",serif;font-weight:700;font-size:21px;letter-spacing:.16em;color:#F1E3B6}
+  .mini{font-size:14px;padding:9px 16px!important;border-radius:11px!important}
+
+  /* botões */
+  .botao{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(180deg,#E6C463,#C99E2E);color:#15120a;font-weight:700;font-size:16px;text-decoration:none;padding:14px 26px;border-radius:13px;box-shadow:0 8px 24px rgba(216,178,74,.18)}
+  .botao.sec{background:transparent;color:#E6C463;border:1px solid rgba(216,178,74,.5);box-shadow:none}
+  .acoes{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+  .info{font-size:12.5px;color:#8C877C;margin-top:12px}
+
+  /* convite */
+  .convite{display:none;margin:22px 0 0;border:1px solid rgba(216,178,74,.4);background:linear-gradient(135deg,rgba(216,178,74,.16),rgba(216,178,74,.04));border-radius:18px;padding:18px}
+  .convite h2{margin:0 0 4px;font-size:17px;color:#F6EBCB}
+  .convite p{margin:4px 0 12px;color:#BDB5A3;font-size:14px}
+  .codigo{font-family:"EB Garamond",serif;font-weight:700;font-size:24px;letter-spacing:.08em;color:#F1E3B6}
+
+  /* abertura */
+  .hero{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center;padding:48px 0 30px}
+  .selo{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#D8B24A;border:1px solid rgba(216,178,74,.35);border-radius:999px;padding:5px 12px}
+  h1{font-family:"EB Garamond",serif;font-size:clamp(36px,6vw,56px);line-height:1.05;margin:18px 0 16px;color:#F6EBCB}
+  .lead{font-size:17.5px;color:#BDB5A3;margin:0 0 26px;max-width:540px}
+  .pilulas{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+  .pilulas span{font-size:13px;color:#BDB5A3;background:rgba(255,255,255,.04);border:1px solid rgba(233,223,198,.1);border-radius:999px;padding:5px 12px}
+
+  /* celular */
+  .cel{width:100%;max-width:290px;margin:0 auto;border-radius:34px;padding:9px;background:linear-gradient(160deg,#3a3426,#15161b);box-shadow:0 30px 70px rgba(0,0,0,.55),0 0 0 1px rgba(216,178,74,.25)}
+  .cel img{display:block;width:100%;border-radius:26px}
+  .hero .cel{transform:rotate(2deg)}
+
+  /* seções */
+  section{padding:46px 0}
+  .tit{font-family:"EB Garamond",serif;font-size:clamp(28px,4.4vw,40px);line-height:1.12;color:#F6EBCB;margin:0 0 10px}
+  .sub{color:#A9A293;margin:0 0 30px;max-width:640px;font-size:16px}
+  .rot{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#D8B24A;margin-bottom:8px}
+
+  .dores{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .card{background:rgba(255,255,255,.035);border:1px solid rgba(216,178,74,.16);border-radius:18px;padding:20px}
+  .card .ic{font-size:24px;margin-bottom:10px;color:#D8B24A;font-family:"EB Garamond",serif;font-weight:700}
+  .card h4{margin:0 0 6px;font-size:16px;color:#F6EBCB}
+  .card p{margin:0;font-size:14.5px;color:#A9A293}
+
+  .recurso{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;padding:34px 0;border-top:1px solid rgba(233,223,198,.07)}
+  .recurso.inv .texto{order:2}
+  .recurso h3{font-family:"EB Garamond",serif;font-size:clamp(26px,3.6vw,34px);line-height:1.15;color:#F6EBCB;margin:0 0 12px}
+  .recurso p{color:#BDB5A3;margin:0 0 14px;font-size:16px}
+  .recurso ul{margin:0;padding:0;list-style:none}
+  .recurso li{position:relative;padding-left:24px;margin:7px 0;color:#BDB5A3;font-size:15px}
+  .recurso li:before{content:"✦";position:absolute;left:0;color:#D8B24A;font-size:13px;top:2px}
+
+  .extras{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+
+  .passos{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .num{width:34px;height:34px;border-radius:10px;background:linear-gradient(180deg,#E6C463,#C99E2E);color:#15120a;font-weight:700;display:flex;align-items:center;justify-content:center;margin-bottom:12px}
+  .telas{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+  .dialogo{background:#2b2d2c;border-radius:14px;padding:10px 12px;color:#e6e6e3;font-family:Roboto,Inter,sans-serif;font-size:11.5px}
+  .dialogo .t{text-align:center;font-size:12.5px;margin:2px 0 8px}
+  .dialogo .alvo{display:inline-block;border:2px solid #F5C518;box-shadow:0 0 10px rgba(245,197,24,.55);border-radius:7px;padding:2px 6px}
+  .dialogo .ok{margin-top:8px;background:#7fcfbd;color:#10302a;text-align:center;border-radius:999px;padding:4px;font-weight:600}
+  .rotulo{font-size:12px;font-weight:600;color:#F1E3B6;margin-bottom:5px}
+
+  .gratis{border:1px solid rgba(216,178,74,.35);background:linear-gradient(135deg,rgba(216,178,74,.13),rgba(216,178,74,.03));border-radius:22px;padding:34px;display:grid;grid-template-columns:1.3fr .7fr;gap:30px;align-items:center}
+  .gratis .tit{margin-bottom:12px}
+  .gratis p{color:#BDB5A3;margin:0 0 10px}
+  .vers{font-family:"EB Garamond",serif;font-size:21px;line-height:1.35;color:#F1E3B6;border-left:3px solid #D8B24A;padding-left:16px}
+  .vers small{display:block;font-family:Inter,sans-serif;font-size:13px;color:#D8B24A;margin-top:8px}
+
+  details{background:rgba(255,255,255,.03);border:1px solid rgba(233,223,198,.1);border-radius:14px;padding:4px 18px;margin-bottom:10px}
+  summary{cursor:pointer;font-weight:600;color:#F1E3B6;padding:13px 0;list-style:none;display:flex;justify-content:space-between;gap:14px}
+  summary::-webkit-details-marker{display:none}
+  summary:after{content:"+";color:#D8B24A;font-size:20px;line-height:1}
+  details[open] summary:after{content:"–"}
+  details p{margin:0 0 14px;color:#A9A293;font-size:15px}
+
+  .final{text-align:center;padding:56px 0 40px}
+  .final .acoes{justify-content:center}
+  footer{border-top:1px solid rgba(233,223,198,.1);padding:20px 0 34px;font-size:12.5px;color:#8C877C}
+  footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+  footer a{color:#8C877C}
+
+  @media (max-width:820px){
+    .hero{grid-template-columns:1fr;gap:34px;padding-top:30px}
+    .hero .cel{max-width:250px;transform:none}
+    .recurso{grid-template-columns:1fr;gap:26px}
+    .recurso.inv .texto{order:0}
+    .recurso .cel{max-width:250px}
+    .dores,.extras,.passos{grid-template-columns:1fr}
+    .gratis{grid-template-columns:1fr;padding:24px}
+    header .mini{display:none}
+  }
 </style>
 </head>
 <body>
-<main>
-  <img src="icone.png" alt="Aleph">
-  <h1>ALEPH</h1>
-  <div class="sub">Raízes e Contexto</div>
-  <p>Estudo bíblico gratuito para Android: leitura com hebraico e grego, leitura em voz, notas, marcações, planos e estudo com IA. Funciona offline.</p>
-  <a class="botao" href="baixar/">Baixar o Aleph</a>
-  <small>Gratuito · Android</small>
-</main>
+<header>
+  <div class="wrap">
+    <a class="marca" href="#"><img src="icone.png" alt=""><span>ALEPH</span></a>
+    <a class="botao mini" href="baixar/">Baixar grátis</a>
+  </div>
+</header>
+
+<div class="wrap">
+  <!-- Aparece quando o link tem ?convite=ALEPH-XXXX -->
+  <div class="convite" id="convite">
+    <h2>Você recebeu um convite para a Comunhão 🙏</h2>
+    <p>Instale o Aleph e entre com o Google. Depois toque em <b>abrir o convite</b> aqui embaixo, ou digite o código em Comunhão › Adicionar.</p>
+    <div class="codigo" id="codigo"></div>
+    <div class="acoes" style="margin-top:12px">
+      <a class="botao" href="baixar/">⬇ Baixar o Aleph</a>
+      <a class="botao sec" id="abrir" href="#">Já tenho o app: abrir o convite</a>
+    </div>
+  </div>
+
+  <div class="hero">
+    <div>
+      <span class="selo">Estudo bíblico · Android</span>
+      <h1>A Palavra com suas <em>raízes</em> e seu <em>contexto</em>.</h1>
+      <p class="lead">O Aleph liga a leitura de hoje ao hebraico e ao grego originais, ao contexto da época e a uma rotina que você consegue manter. <b>Gratuito, offline e sem anúncios.</b></p>
+      <div class="acoes">
+        <a class="botao" href="baixar/">⬇ Baixar o Aleph</a>
+        <a class="botao sec" href="#instalar">Como instalar</a>
+      </div>
+      <div class="info">Arquivo APK para Android · as atualizações chegam pelo próprio app</div>
+      <div class="pilulas"><span>📖 Bíblia offline</span><span>א Hebraico e grego</span><span>🎧 Leitura em voz</span><span>✨ Estudo com IA</span></div>
+    </div>
+    <div class="cel"><img src="prints/inicio.jpg" alt="Tela inicial do Aleph com o versículo do dia"></div>
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <div class="rot">Por que o Aleph</div>
+    <h2 class="tit">Ler é bom. Entender é transformador.</h2>
+    <p class="sub">A Bíblia foi escrita em outra língua, outra cultura e outra época. O Aleph aproxima você disso sem complicar.</p>
+    <div class="dores">
+      <div class="card"><div class="ic">א</div><h4>O original parece distante</h4><p>Hebraico e grego ficam junto do texto, com o significado de cada palavra a um toque.</p></div>
+      <div class="card"><div class="ic">🌍</div><h4>Falta o contexto</h4><p>Quem escreveu, para quem e o que os primeiros ouvintes entenderam: tudo no estudo do versículo.</p></div>
+      <div class="card"><div class="ic">🔥</div><h4>A rotina não se mantém</h4><p>Versículo do dia, dias seguidos de leitura, planos e lembretes ajudam a continuar.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="rot">Recursos</div>
+    <h2 class="tit">Tudo para estudar a Palavra, num só lugar.</h2>
+
+    <div class="recurso">
+      <div class="texto">
+        <h3>O texto original, versículo a versículo</h3>
+        <p>Leia na sua tradução com o <b>hebraico</b> (Antigo Testamento) ou o <b>grego</b> (Novo Testamento) logo abaixo de cada versículo.</p>
+        <ul><li>Dicionário e significado de cada palavra original</li><li>Várias traduções em português, para baixar e comparar</li><li>Funciona sem internet</li></ul>
+      </div>
+      <div class="cel"><img src="prints/leitura.jpg" alt="Leitura de Êxodo com o hebraico abaixo de cada versículo" loading="lazy"></div>
+    </div>
+
+    <div class="recurso inv">
+      <div class="texto">
+        <h3>Ouça a Palavra enquanto acompanha</h3>
+        <p>Leitura em voz natural, com o versículo e a <b>palavra destacados</b> conforme a narração avança.</p>
+        <ul><li>Escolha a voz e a velocidade</li><li>Avance e volte versículo a versículo</li><li>Ideal no trânsito, na caminhada ou antes de dormir</li></ul>
+      </div>
+      <div class="cel"><img src="prints/voz.jpg" alt="Leitura em voz alta com a palavra destacada" loading="lazy"></div>
+    </div>
+
+    <div class="recurso">
+      <div class="texto">
+        <h3>Estudo profundo de cada versículo</h3>
+        <p>Toque em um versículo e veja o <b>contexto da época</b>, as <b>raízes</b> das palavras e o que os primeiros ouvintes entenderam.</p>
+        <ul><li>Estudo com IA: conecte a sua (o Gemini tem opção grátis)</li><li>Raízes hebraicas e gregas explicadas</li><li>Copie ou compartilhe o estudo</li></ul>
+      </div>
+      <div class="cel"><img src="prints/estudo.jpg" alt="Estudo de Êxodo 1:1 com contexto da época" loading="lazy"></div>
+    </div>
+
+    <div class="recurso inv">
+      <div class="texto">
+        <h3>Suas marcações e notas, sempre à mão</h3>
+        <p>Marque versículos com cores, escreva comentários e encontre tudo depois, organizado por dia e por cor.</p>
+        <ul><li>Cores para separar temas</li><li>Notas guardadas na nuvem ao entrar com Google</li><li>Nada se perde ao atualizar o app</li></ul>
+      </div>
+      <div class="cel"><img src="prints/marcacoes.jpg" alt="Tela de marcações com Gênesis 1:1-2" loading="lazy"></div>
+    </div>
+
+    <div class="recurso">
+      <div class="texto">
+        <h3>Comunhão com quem caminha com você</h3>
+        <p>Uma rede <b>só com os amigos que você aceitar</b>: compartilhe reflexões e louvores, diga amém e comente.</p>
+        <ul><li>Versículo do dia com amém e comentários</li><li>Convide amigos pelo WhatsApp</li><li>Você decide o que é público e o que é só dos amigos</li></ul>
+      </div>
+      <div class="cel"><img src="prints/comunhao.jpg" alt="Comunhão com uma reflexão compartilhada" loading="lazy"></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="rot">E ainda</div>
+    <h2 class="tit">Detalhes que fazem diferença.</h2>
+    <div class="extras" style="margin-top:24px">
+      <div class="card"><div class="ic">🖼️</div><h4>Imagem do versículo</h4><p>Crie uma imagem bonita com o versículo e compartilhe nos status e stories.</p></div>
+      <div class="card"><div class="ic">⚖️</div><h4>Comparar versões</h4><p>Veja o mesmo versículo em várias traduções e no original, lado a lado.</p></div>
+      <div class="card"><div class="ic">📅</div><h4>Planos e rotina</h4><p>Planos de leitura, dias seguidos e uma rotina devocional do seu jeito.</p></div>
+      <div class="card"><div class="ic">🎵</div><h4>Louvores</h4><p>Compartilhe com os amigos os louvores que estão falando com você.</p></div>
+      <div class="card"><div class="ic">🅰</div><h4>Leitura confortável</h4><p>Ajuste fonte e tamanho do texto para ler por mais tempo.</p></div>
+      <div class="card"><div class="ic">🚫</div><h4>Sem anúncios</h4><p>Nada interrompe sua leitura. Nem agora, nem depois.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="instalar">
+  <div class="wrap">
+    <div class="rot">Como instalar</div>
+    <h2 class="tit">Pronto em 3 passos.</h2>
+    <p class="sub">O Aleph ainda não está na Play Store, então a instalação é pelo arquivo do app. É rápido e seguro.</p>
+    <div class="passos">
+      <div class="card"><div class="num">1</div><h4>Baixe no celular</h4><p>Toque em <b>Baixar o Aleph</b> e, quando terminar, abra o arquivo <b>Aleph.apk</b>. Se o Android pedir, permita instalar apps do navegador.</p></div>
+      <div class="card"><div class="num">2</div><h4>"App de risco bloqueado"? É normal.</h4><p>O Play Protect mostra esse aviso para <b>qualquer app fora da Play Store</b>. Toque em <b>Mais detalhes</b> e depois em <b>Instalar assim mesmo</b>. Não toque em "Entendi": ele cancela.</p>
+        <div class="telas">
+          <div><div class="rotulo">a) Mais detalhes</div><div class="dialogo"><div class="t">App de risco bloqueado</div><span class="alvo">Mais detalhes ⌄</span><div class="ok">Entendi</div></div></div>
+          <div><div class="rotulo">b) Instalar assim mesmo</div><div class="dialogo"><div class="t">App de risco bloqueado</div><span class="alvo">Instalar assim mesmo</span><div class="ok">Entendi</div></div></div>
+        </div>
+      </div>
+      <div class="card"><div class="num">3</div><h4>Abra e escolha como entrar</h4><p><b>Entrar com Google</b> guarda suas notas na nuvem e libera a Comunhão. Ou <b>Continuar sem conta</b> para usar só no celular.</p></div>
+    </div>
+    <div class="acoes" style="margin-top:22px"><a class="botao" href="baixar/">⬇ Baixar o Aleph</a></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="gratis">
+      <div>
+        <div class="rot">Gratuito</div>
+        <h2 class="tit">De graça recebestes, de graça dai.</h2>
+        <p>O Aleph é <b>gratuito e sem anúncios</b>, e vai continuar assim. Manter o app tem custos (servidores, vozes, desenvolvimento), por isso quem quiser pode ajudar com uma oferta voluntária, por Pix, dentro do próprio app.</p>
+        <p style="font-size:14px">Ninguém é obrigado, e nada fica bloqueado para quem não oferta.</p>
+      </div>
+      <div class="vers">Cada um contribua segundo propôs no seu coração; não com tristeza, ou por necessidade; porque Deus ama ao que dá com alegria.<small>2 Coríntios 9:7</small></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap" style="max-width:760px">
+    <div class="rot">Perguntas frequentes</div>
+    <h2 class="tit" style="margin-bottom:22px">Dúvidas comuns.</h2>
+    <details><summary>Funciona no iPhone?</summary><p>Por enquanto o Aleph é só para Android. A versão para iPhone está nos planos.</p></details>
+    <details><summary>É seguro instalar fora da Play Store?</summary><p>Sim. O arquivo vem direto da página oficial de versões do Aleph. O aviso do Play Protect aparece para qualquer app instalado fora da loja, não por causa do Aleph.</p></details>
+    <details><summary>Preciso criar conta?</summary><p>Não. Você pode usar sem conta, só no celular. Entrando com o Google, suas notas e marcações ficam salvas na nuvem e você pode usar a Comunhão.</p></details>
+    <details><summary>Funciona sem internet?</summary><p>A leitura, as traduções baixadas, as notas e as marcações funcionam offline. O estudo com IA, a voz online e a Comunhão precisam de internet.</p></details>
+    <details><summary>Como recebo as atualizações?</summary><p>O próprio app avisa quando há uma versão nova. As melhorias pequenas chegam sozinhas; as maiores pedem para instalar por cima, sem perder nada.</p></details>
+    <details><summary>Como funciona o estudo com IA?</summary><p>Você conecta a sua própria chave de IA nos ajustes (o Google Gemini tem opção gratuita). Assim o app continua grátis e você controla o uso.</p></details>
+    <details><summary>Quem vê o que eu publico na Comunhão?</summary><p>Só os amigos que você aceitou. Você pode remover ou bloquear alguém quando quiser.</p></details>
+  </div>
+</section>
+
+<div class="wrap final">
+  <h2 class="tit">Comece hoje.</h2>
+  <p class="sub" style="margin:0 auto 24px">Baixe o Aleph e leia a Palavra com suas raízes e seu contexto.</p>
+  <div class="acoes"><a class="botao" href="baixar/">⬇ Baixar o Aleph para Android</a></div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <span>Aleph · Raízes e Contexto · Gratuito, offline e sem anúncios</span>
+    <span><a href="https://github.com/Eli-Rod/aleph-app/releases">Versões</a> · Fotos dos fundos: <a href="https://unsplash.com/license">Unsplash</a></span>
+  </div>
+</footer>
+
+<script>
+  // O endereço oficial é o do Cloudflare; quem abrir o link antigo do GitHub Pages vai para lá (com o convite junto)
+  if (/github\.io$/.test(location.hostname)) location.replace('https://aleph-raizes.pages.dev/' + location.search);
+</script>
+<script>
+  // Convite: ?convite=ALEPH-XXXX (só aceita o formato do código; nada do link vai para a página sem conferir)
+  (function () {
+    var p = new URLSearchParams(location.search).get('convite') || '';
+    var limpo = p.toUpperCase().replace(/[^A-Z0-9]/g, '');
+    var sufixo = limpo.indexOf('ALEPH') === 0 ? limpo.slice(5) : limpo;
+    if (!/^[A-Z0-9]{4}$/.test(sufixo)) return;
+    var codigo = 'ALEPH-' + sufixo;
+    document.getElementById('codigo').textContent = codigo;
+    document.getElementById('abrir').href = 'aleph://convite/' + codigo;
+    document.getElementById('convite').style.display = 'block';
+  })();
+</script>
 </body>
 </html>
